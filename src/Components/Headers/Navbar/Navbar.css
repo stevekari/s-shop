@@ -1,0 +1,558 @@
+/* Navbar.css */
+:root {
+  --primary-color: #ff3e3e;
+  --secondary-color: #1c1a1a;
+  --text-color: #333;
+  --light-gray: #f5f5f5;
+  --medium-gray: #b7b3b376;
+  --white: #ffffff;
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --border-radius: 10px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.Navbar-Header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: var(--white);
+  transition: var(--transition);
+  animation: slideDown 0.5s ease-out;
+}
+
+.Navbar-Header.scrolled {
+  box-shadow: var(--shadow);
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Top Bar */
+.Top-Bar {
+  background-color: var(--secondary-color);
+  color: var(--white);
+  text-align: center;
+  padding: 8px;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+  animation: fadeIn 0.8s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.Containers {
+  width: 100%;
+  animation: containerAppear 0.6s ease-out 0.2s both;
+}
+
+@keyframes containerAppear {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile Menu Toggle */
+.Mobile-Menu-Toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: var(--secondary-color);
+  cursor: pointer;
+  padding: 10px;
+  transition: var(--transition);
+}
+
+.Mobile-Menu-Toggle:hover {
+  color: var(--primary-color);
+}
+
+/* Main Navbar */
+.Navbar-Container {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 5%;
+  position: relative;
+}
+
+.Logo-Container {
+  flex: 1;
+  text-align: center;
+}
+
+.Logo {
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--secondary-color);
+  font-size: 1.8rem;
+  transition: var(--transition);
+  display: inline-block;
+  animation: logoPulse 2s infinite alternate;
+}
+
+@keyframes logoPulse {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.05);
+  }
+}
+
+.Logo:hover {
+  color: var(--primary-color);
+  transform: scale(1.05);
+}
+
+/* Search Section */
+.Input-Sec {
+  display: flex;
+  align-items: center;
+  flex: 2;
+  max-width: 500px;
+  margin: 0 20px;
+}
+
+.Input-Sec input {
+  height: 45px;
+  width: 100%;
+  border: 1px solid var(--medium-gray);
+  background-color: var(--light-gray);
+  border-top-left-radius: var(--border-radius);
+  border-bottom-left-radius: var(--border-radius);
+  padding: 0 20px;
+  font-size: 1rem;
+  transition: var(--transition);
+}
+
+.Input-Sec input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 2px rgba(255, 62, 62, 0.2);
+}
+
+.Search-Button {
+  height: 45px;
+  width: 50px;
+  border: none;
+  background-color: var(--secondary-color);
+  color: var(--white);
+  border-top-right-radius: var(--border-radius);
+  border-bottom-right-radius: var(--border-radius);
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.Search-Button:hover {
+  background-color: var(--primary-color);
+  transform: translateY(-2px);
+}
+
+/* Icons Section */
+.Icons {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 15px;
+  flex: 1;
+}
+
+.Icon-Button {
+  background: none;
+  border: none;
+  position: relative;
+  cursor: pointer;
+  color: var(--secondary-color);
+  padding: 8px;
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 1.2rem;
+}
+
+.Icon-Button:hover {
+  color: var(--primary-color);
+  transform: translateY(-3px);
+}
+
+.Icon-Label {
+  font-size: 0.7rem;
+  margin-top: 4px;
+  opacity: 0.8;
+}
+
+.Cart-Count {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background-color: var(--primary-color);
+  color: white;
+  font-size: 0.7rem;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+}
+
+.Checkout-Button {
+  width: 120px;
+  height: 45px;
+  border: none;
+  border-radius: var(--border-radius);
+  text-transform: uppercase;
+  font-weight: 600;
+  background-color: var(--secondary-color);
+  color: var(--white);
+  cursor: pointer;
+  transition: var(--transition);
+  letter-spacing: 0.5px;
+}
+
+.Checkout-Button:hover {
+  background-color: var(--primary-color);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 12px rgba(255, 62, 62, 0.3);
+}
+
+/* Navigation Links */
+.Links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 5%;
+  background-color: var(--light-gray);
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  animation: linksFadeIn 0.8s ease-out 0.4s both;
+}
+
+@keyframes linksFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.Links a {
+  text-decoration: none;
+  color: var(--text-color);
+  transition: var(--transition);
+  padding: 10px 15px;
+  text-transform: uppercase;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  position: relative;
+  font-size: 0.9rem;
+}
+
+.Links a::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background-color: var(--primary-color);
+  transition: var(--transition);
+  transform: translateX(-50%);
+}
+
+.Links a:hover::after {
+  width: 80%;
+}
+
+.Links a:hover {
+  color: var(--primary-color);
+  transform: translateY(-2px);
+}
+
+.Links .sales {
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+.Links .sales::after {
+  background-color: var(--primary-color);
+  width: 80%;
+}
+
+/* Mobile Search Overlay */
+.Mobile-Search-Overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.9);
+  z-index: 999;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: var(--transition);
+}
+
+.Mobile-Search-Overlay.active {
+  display: flex;
+  opacity: 1;
+  visibility: visible;
+  animation: overlayFadeIn 0.3s ease-out;
+}
+
+@keyframes overlayFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.Mobile-Search {
+  width: 90%;
+  max-width: 500px;
+  display: flex;
+  animation: searchSlideUp 0.4s ease-out 0.1s both;
+}
+
+@keyframes searchSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.Mobile-Search input {
+  flex: 1;
+  height: 60px;
+  padding: 0 20px;
+  font-size: 1.1rem;
+  border: none;
+  border-radius: var(--border-radius) 0 0 var(--border-radius);
+}
+
+.Mobile-Search .Search-Button {
+  height: 60px;
+  width: 60px;
+  font-size: 1.2rem;
+}
+
+/* Responsive Design */
+
+/* Tablet Devices */
+@media (max-width: 1024px) {
+  .Navbar-Container {
+    padding: 15px 3%;
+  }
+
+  .Links {
+    padding: 12px 3%;
+  }
+
+  .Links a {
+    padding: 8px 12px;
+    font-size: 0.85rem;
+  }
+
+  .Checkout-Button {
+    width: 100px;
+    height: 40px;
+    font-size: 0.8rem;
+  }
+
+  .Icon-Label {
+    display: none;
+  }
+}
+
+/* Mobile Devices */
+@media (max-width: 768px) {
+  .Mobile-Menu-Toggle {
+    display: block;
+  }
+
+  .Input-Sec {
+    display: none;
+  }
+
+  .Icons .Icon-Button:nth-child(1),
+  .Icons .Icon-Button:nth-child(2) {
+    display: none;
+  }
+
+  .Logo {
+    font-size: 1.5rem;
+  }
+
+  .Links {
+    position: fixed;
+    top: 0;
+    left: -100%;
+    width: 80%;
+    height: 100vh;
+    background-color: var(--white);
+    flex-direction: column;
+    justify-content: flex-start;
+    padding-top: 80px;
+    z-index: 998;
+    box-shadow: 5px 0 15px rgba(0, 0, 0, 0.1);
+    transition: var(--transition);
+  }
+
+  .Links.mobile-open {
+    left: 0;
+    animation: slideInLeft 0.3s ease-out;
+  }
+
+  @keyframes slideInLeft {
+    from {
+      left: -100%;
+    }
+    to {
+      left: 0;
+    }
+  }
+
+  .Links a {
+    width: 100%;
+    padding: 15px 30px;
+    text-align: left;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    font-size: 1rem;
+  }
+
+  .Links a:hover {
+    background-color: var(--light-gray);
+    transform: translateX(5px);
+  }
+
+  .Links a::after {
+    display: none;
+  }
+
+  .Checkout-Button {
+    display: none;
+  }
+
+  .Cart-Count {
+    top: -5px;
+    right: -5px;
+  }
+}
+
+/* Small Mobile Devices */
+@media (max-width: 480px) {
+  .Top-Bar {
+    font-size: 0.75rem;
+    padding: 6px;
+  }
+
+  .Navbar-Container {
+    padding: 10px 5%;
+  }
+
+  .Logo {
+    font-size: 1.3rem;
+  }
+
+  .Icons {
+    gap: 10px;
+  }
+
+  .Icon-Button {
+    font-size: 1.1rem;
+  }
+
+  .Links {
+    width: 85%;
+  }
+}
+
+/* Accessibility Improvements */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --secondary-color: #f5f5f5;
+    --text-color: #f5f5f5;
+    --light-gray: #2d2d2d;
+    --white: #1a1a1a;
+  }
+
+  .Links {
+    background-color: #2d2d2d;
+  }
+
+  .Input-Sec input {
+    background-color: #3d3d3d;
+    color: #f5f5f5;
+    border-color: #4d4d4d;
+  }
+
+  .Input-Sec input::placeholder {
+    color: #aaa;
+  }
+}

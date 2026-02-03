@@ -1,0 +1,244 @@
+/* GLOBAL DARK THEME */
+.girls-page {
+  background: #000;
+  color: #fff;
+  min-height: 100vh;
+  font-family: "Inter", sans-serif;
+}
+
+/* ============================
+   SEASON HERO SECTION
+============================ */
+.Girls-Container {
+  width: 100%;
+  position: relative;
+  padding-bottom: 40px;
+  background: var(--season-gradient);
+}
+
+.Girls-Img {
+  position: relative;
+  width: 100%;
+  height: 70vh;
+  overflow: hidden;
+}
+
+.hero-gif {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gradient-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent, #000);
+}
+
+.season-tag {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background: #111;
+  padding: 8px 14px;
+  border-radius: 8px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.floating-elements {
+  position: absolute;
+  bottom: 20%;
+  right: 10%;
+  display: flex;
+  gap: 20px;
+}
+
+.floating-icon {
+  background: #111;
+  padding: 12px;
+  border-radius: 50%;
+  animation: float 3s infinite ease-in-out;
+}
+
+@keyframes float {
+  0% { transform: translateY(0) }
+  50% { transform: translateY(-10px) }
+  100% { transform: translateY(0) }
+}
+
+.Shop-Now {
+  position: absolute;
+  bottom: 40px;
+  left: 40px;
+}
+
+.shop-content h2 {
+  font-size: 2.5rem;
+}
+
+.highlight {
+  color: var(--season-color);
+}
+
+.season-indicators {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.season-dot {
+  width: 12px;
+  height: 12px;
+  background: #444;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.season-dot.active {
+  background: var(--season-color);
+}
+
+.shop-now-btn {
+  background: var(--season-color);
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: #000;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.shop-now-btn:hover {
+  opacity: 0.8;
+}
+
+/* ============================
+   PRODUCT CAROUSEL
+============================ */
+.Next-Items {
+  margin-top: 40px;
+  padding: 20px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.section-controls button {
+  background: #111;
+  border: 1px solid #333;
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-left: 8px;
+}
+
+.section-controls button.active {
+  background: var(--season-color);
+  color: #000;
+}
+
+.Next-Img {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  padding: 20px 0;
+  scroll-behavior: smooth;
+}
+
+/* ============================
+   PRODUCT CARD
+============================ */
+.Names-Img {
+  min-width: 180px;
+  background: #111;
+  padding: 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.Names-Img:hover {
+  transform: translateY(-5px);
+}
+
+.product-image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.product-image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-hover-actions {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  gap: 8px;
+}
+
+.product-hover-actions button {
+  background: #fff;
+  border: none;
+  padding: 6px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.product-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: var(--season-color);
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  color: #000;
+}
+
+.product-info {
+  margin-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.product-info p {
+  font-size: 0.9rem;
+  color: #fff;
+}
+
+.product-info span {
+  color: #bbb;
+}
+
+.product-info button {
+  background: transparent;
+  border: none;
+  color: var(--season-color);
+  cursor: pointer;
+  font-size: 1.2rem;
+}
+
+/* ============================
+   TREND SECTION
+============================ */
+.trend-section-wrapper {
+  margin-top: 40px;
+  padding: 20px;
+}

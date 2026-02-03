@@ -1,0 +1,498 @@
+/* BigCards.css */
+
+/* Animation Keyframes */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleUp {
+  from {
+    transform: scale(0.95);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+@keyframes ripple-animation {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Base styles */
+.bigcard-container {
+  width: 100%;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  animation: fadeIn 0.8s ease-out;
+  position: relative;
+  outline: none;
+  border-radius: 16px;
+}
+
+.bigcard-container:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.bigcard-container:focus-visible {
+  outline: 3px solid #4a6fa5;
+  outline-offset: 4px;
+}
+
+.bigcard {
+  position: relative;
+  width: 100%;
+  height: 55vh;
+  min-height: 320px;
+  max-height: 600px;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  transition: all 0.3s ease;
+}
+
+/* Loading skeleton */
+.bigcard-skeleton {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite linear;
+  z-index: 1;
+}
+
+.bigcard-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.215, 0.61, 0.355, 1);
+  display: block;
+  opacity: 0;
+  animation: scaleUp 0.5s ease-out forwards;
+}
+
+.bigcard-img.loading {
+  opacity: 0;
+}
+
+.bigcard-img:not(.loading) {
+  opacity: 1;
+  animation-delay: 0.2s;
+}
+
+.bigcard:hover .bigcard-img {
+  transform: scale(1.1) rotate(1deg);
+}
+
+/* DARK GRADIENT OVERLAY */
+.bigcard-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 70%;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.9) 0%,
+    rgba(0, 0, 0, 0.6) 40%,
+    transparent 100%
+  );
+  pointer-events: none;
+  transition: height 0.3s ease;
+}
+
+.bigcard:hover .bigcard-overlay {
+  height: 80%;
+}
+
+/* Content container */
+.bigcard-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 30px;
+  z-index: 2;
+  transform: translateY(0);
+  transition: all 0.4s ease;
+}
+
+.bigcard:hover .bigcard-content {
+  transform: translateY(-10px);
+}
+
+/* TITLE */
+.bigcard-title {
+  color: white;
+  font-size: 28px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  line-height: 1.2;
+  text-shadow: 2px 2px 12px rgba(0, 0, 0, 0.7);
+  margin: 0 0 10px 0;
+  transition: all 0.3s ease;
+}
+
+.bigcard:hover .bigcard-title {
+  transform: translateX(5px);
+  text-shadow: 3px 3px 15px rgba(0, 0, 0, 0.9);
+}
+
+/* Price section */
+.price-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+  animation: fadeIn 0.5s ease-out 0.3s both;
+}
+
+.current-price {
+  color: #4caf50;
+  font-size: 24px;
+  font-weight: 700;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+.original-price {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 18px;
+  text-decoration: line-through;
+  font-weight: 400;
+}
+
+/* Rating stars */
+.rating-stars {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  animation: fadeIn 0.5s ease-out 0.4s both;
+}
+
+.star {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 16px;
+  transition: all 0.2s ease;
+}
+
+.star.filled {
+  color: #ffd700;
+  text-shadow: 0 0 8px rgba(255, 215, 0, 0.5);
+}
+
+.bigcard:hover .star.filled {
+  animation: float 1s infinite;
+}
+
+.rating-count {
+  color: rgba(255, 255, 0, 0.8);
+  font-size: 14px;
+  margin-left: 8px;
+  font-weight: 500;
+}
+
+/* Discount badge */
+.discount-badge {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: linear-gradient(135deg, #ff416c, #ff4b2b);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 25px;
+  font-weight: 700;
+  font-size: 14px;
+  z-index: 3;
+  box-shadow: 0 4px 15px rgba(255, 65, 108, 0.3);
+  animation: scaleUp 0.3s ease-out 0.1s both;
+  transition: all 0.3s ease;
+}
+
+.discount-badge:hover {
+  transform: scale(1.1) rotate(-5deg);
+}
+
+/* Category tag */
+.category-tag {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  z-index: 3;
+  backdrop-filter: blur(10px);
+  animation: scaleUp 0.3s ease-out 0.2s both;
+}
+
+/* Quick view button */
+.quick-view-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  background: rgba(255, 255, 255, 0.95);
+  color: #333;
+  padding: 12px 28px;
+  border-radius: 30px;
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  z-index: 3;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.bigcard:hover .quick-view-button {
+  transform: translate(-50%, -50%) scale(1);
+  animation: scaleUp 0.3s ease-out;
+}
+
+.quick-view-button:hover {
+  background: white;
+  transform: translate(-50%, -50%) scale(1.1);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .bigcard {
+    height: 50vh;
+  }
+
+  .bigcard-title {
+    font-size: 24px;
+  }
+
+  .current-price {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 992px) {
+  .bigcard {
+    height: 45vh;
+    min-height: 280px;
+  }
+
+  .bigcard-content {
+    padding: 24px;
+  }
+
+  .bigcard-title {
+    font-size: 22px;
+  }
+
+  .current-price {
+    font-size: 20px;
+  }
+
+  .quick-view-button {
+    padding: 10px 24px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 768px) {
+  .bigcard {
+    height: 40vh;
+    min-height: 250px;
+    border-radius: 10px;
+  }
+
+  .bigcard-content {
+    padding: 20px;
+  }
+
+  .bigcard-title {
+    font-size: 20px;
+    letter-spacing: 1px;
+  }
+
+  .price-section {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .current-price,
+  .original-price {
+    font-size: 18px;
+  }
+
+  .discount-badge,
+  .category-tag {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+
+  .bigcard:hover .bigcard-img {
+    transform: scale(1.05);
+  }
+
+  .bigcard-container:hover {
+    transform: translateY(-4px);
+  }
+}
+
+@media (max-width: 576px) {
+  .bigcard {
+    height: 35vh;
+    min-height: 220px;
+  }
+
+  .bigcard-content {
+    padding: 16px;
+  }
+
+  .bigcard-title {
+    font-size: 18px;
+  }
+
+  .bigcard-overlay {
+    height: 60%;
+  }
+
+  .rating-stars {
+    font-size: 12px;
+  }
+
+  .quick-view-button {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .bigcard {
+    height: 30vh;
+    min-height: 200px;
+    border-radius: 8px;
+  }
+
+  .bigcard-title {
+    font-size: 16px;
+  }
+
+  .price-section {
+    flex-direction: row;
+    gap: 8px;
+  }
+
+  .current-price {
+    font-size: 16px;
+  }
+
+  .original-price {
+    font-size: 14px;
+  }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+  .bigcard-container:hover {
+    transform: none;
+  }
+
+  .bigcard:hover .bigcard-img {
+    transform: none;
+  }
+
+  .bigcard:hover .bigcard-content {
+    transform: none;
+  }
+
+  .quick-view-button {
+    display: none;
+  }
+}
+
+/* Accessibility - Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .bigcard-container,
+  .bigcard-img,
+  .bigcard-content,
+  .discount-badge,
+  .category-tag,
+  .quick-view-button,
+  .star {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .bigcard-container:hover {
+    transform: none !important;
+  }
+
+  .bigcard:hover .bigcard-img {
+    transform: none !important;
+  }
+
+  .bigcard:hover .bigcard-content {
+    transform: none !important;
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .bigcard-overlay {
+    background: rgba(0, 0, 0, 0.9);
+  }
+
+  .bigcard-title {
+    text-shadow: 0 0 0 black;
+    color: white;
+  }
+}
+
+/* Dark mode */
+@media (prefers-color-scheme: dark) {
+  .bigcard-skeleton {
+    background: linear-gradient(90deg, #2d2d2d 25%, #3d3d3d 50%, #2d2d2d 75%);
+  }
+
+  .quick-view-button {
+    background: rgba(0, 0, 0, 0.9);
+    color: white;
+  }
+}

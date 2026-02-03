@@ -1,0 +1,315 @@
+/* Navigation.css */
+
+/* Animation Keyframes */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes selectFocus {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* Base Styles */
+.Navigation-Container {
+  animation: fadeIn 0.6s ease-out;
+}
+
+.Products {
+  text-align: center;
+  text-transform: uppercase;
+  font-weight: 100;
+  animation: fadeIn 0.8s ease-out;
+}
+
+.Products h2 {
+  font-weight: 400;
+  font-style: initial;
+  font-size: clamp(1.2rem, 3vw, 1.5rem);
+  margin-bottom: 1rem;
+}
+
+.Products h2 span {
+  color: gray;
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
+}
+
+.Navi-Select {
+  display: flex;
+  align-items: center;
+  margin: 20px;
+  border-top: 1px solid #808080b1;
+  padding-top: 20px;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.Nav-Input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 15px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  animation: scaleIn 0.5s ease-out 0.2s both;
+}
+
+.Nav-Input:hover {
+  background: #e9ecef;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.Nav-Input input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: #4a6fa5;
+  transition: transform 0.2s ease;
+}
+
+.Nav-Input input[type="checkbox"]:hover {
+  transform: scale(1.1);
+}
+
+.Nav-Input label {
+  cursor: pointer;
+  font-size: clamp(0.9rem, 2vw, 1rem);
+  color: #333;
+  transition: color 0.3s ease;
+}
+
+.Nav-Input:hover label {
+  color: #4a6fa5;
+}
+
+.Select-Section {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  animation: slideIn 0.6s ease-out 0.3s both;
+}
+
+.select-animation {
+  position: relative;
+  width: 30%;
+  padding: 12px 15px;
+  margin: 0 5px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: white;
+  cursor: pointer;
+  font-size: clamp(0.85rem, 1.8vw, 0.95rem);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.select-animation:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  border-color: #4a6fa5;
+}
+
+.select-animation:focus {
+  outline: none;
+  border-color: #4a6fa5;
+  box-shadow: 0 0 0 3px rgba(74, 111, 165, 0.2);
+  animation: selectFocus 0.3s ease;
+}
+
+/* Mobile Styles */
+.mobile-filters {
+  width: 100%;
+  animation: slideIn 0.5s ease-out;
+}
+
+.mobile-select {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: white;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.mobile-select:focus {
+  outline: none;
+  border-color: #4a6fa5;
+  box-shadow: 0 0 0 3px rgba(74, 111, 165, 0.2);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1200px) {
+  .Select-Section {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .select-animation {
+    width: calc(33.333% - 10px);
+    min-width: 120px;
+  }
+}
+
+@media (max-width: 992px) {
+  .Navi-Select {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+  }
+
+  .Nav-Input {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .Select-Section {
+    justify-content: center;
+  }
+
+  .select-animation {
+    width: calc(50% - 10px);
+    margin: 5px;
+  }
+}
+
+@media (max-width: 768px) {
+  .Products h2 {
+    font-size: 1.3rem;
+  }
+
+  .Navi-Select {
+    margin: 15px 10px;
+    padding-top: 15px;
+  }
+
+  .mobile-select {
+    padding: 12px;
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .Products h2 {
+    font-size: 1.1rem;
+  }
+
+  .Products h2 span {
+    font-size: 1rem;
+    display: block;
+    margin-top: 5px;
+  }
+
+  .Nav-Input {
+    padding: 10px;
+  }
+
+  .select-animation {
+    width: 100%;
+    margin: 5px 0;
+  }
+}
+
+/* Loading Animation for Filters */
+.loading {
+  position: relative;
+  overflow: hidden;
+}
+
+.loading::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.4),
+    transparent
+  );
+  animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+/* Smooth transitions for all interactive elements */
+select,
+input,
+.Nav-Input {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Focus styles for accessibility */
+:focus-visible {
+  outline: 2px solid #4a6fa5;
+  outline-offset: 2px;
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .Nav-Input {
+    background: #2d3748;
+    color: #e2e8f0;
+  }
+
+  .select-animation,
+  .mobile-select {
+    background: #2d3748;
+    border-color: #4a5568;
+    color: #e2e8f0;
+  }
+
+  .select-animation:hover,
+  .mobile-select:hover {
+    border-color: #4a6fa5;
+  }
+}
