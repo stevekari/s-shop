@@ -34,7 +34,7 @@ export default function SmallCard() {
   }, []);
 
   const handleCardClick = (product) => {
-    navigate(`/product/${product.id}`, {
+    navigate("/single", {
       state: {
         product: product,
       },

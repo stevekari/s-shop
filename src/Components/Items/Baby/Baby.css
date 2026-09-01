@@ -1,0 +1,128 @@
+/* Baby.css */
+.baby-page {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #fffaf5;
+  color: #1e293b;
+  font-family: inherit;
+  padding-bottom: 60px;
+}
+
+/* Hero Banner */
+.baby-hero {
+  background: linear-gradient(135deg, #fb923c 0%, #f97316 40%, #ea580c 100%);
+  color: #ffffff;
+  padding: 60px 20px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.baby-hero::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(254, 215, 170, 0.3) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.baby-hero-content {
+  max-width: 800px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.baby-badge {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(8px);
+  color: #fff7ed;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  padding: 6px 16px;
+  border-radius: 20px;
+  margin-bottom: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.baby-hero h1 {
+  font-size: 3rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  margin-bottom: 12px;
+  color: #ffffff;
+}
+
+.baby-hero p {
+  font-size: 1.1rem;
+  color: #ffedd5;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.baby-tag {
+  background: #ffedd5 !important;
+  color: #ea580c !important;
+}
+
+/* Container */
+.baby-container {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 30px 20px;
+}
+
+/* Products Grid */
+.baby-products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+@media (max-width: 1024px) {
+  .baby-products-grid {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 18px;
+  }
+}
+
+@media (max-width: 768px) {
+  .baby-hero {
+    padding: 40px 16px;
+  }
+
+  .baby-hero h1 {
+    font-size: 2.2rem;
+  }
+
+  .baby-products-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .baby-hero h1 {
+    font-size: 1.75rem;
+  }
+
+  .baby-hero p {
+    font-size: 0.92rem;
+  }
+
+  .baby-container {
+    padding: 16px 10px;
+  }
+}
+
+@media (max-width: 340px) {
+  .baby-products-grid {
+    grid-template-columns: 1fr;
+  }
+}

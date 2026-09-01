@@ -1,10 +1,13 @@
 import React, { useState, useContext } from "react";
 import { CartContext } from "../../../../context/CartContext";
-
+import { useLanguage } from "../../../../context/LanguageContext";
 
 export default function ProductCard({ product, onClick }) {
     const { addToCart } = useContext(CartContext);
+    const { translateProduct } = useLanguage();
     const [hover, setHover] = useState(false);
+
+    const tp = translateProduct(product);
 
     return (
         <div
@@ -16,7 +19,7 @@ export default function ProductCard({ product, onClick }) {
             <div className="product-image-wrapper">
                 <img
                     src={product.imgPth}
-                    alt={product.itemName}
+                    alt={tp.itemName}
                     loading="lazy"
                     onError={e => e.target.src = "https://via.placeholder.com/150?text=Product"}
                 />
@@ -36,10 +39,10 @@ export default function ProductCard({ product, onClick }) {
             </div>
 
             <div className="product-info">
-                <p>{product.itemName}</p>
+                <p>{tp.itemName}</p>
                 {product.price && <span>€{product.price}</span>}
 
-                <button onClick={e => { e.stopPropagation(); addToCart(product); }}>
+                <button onClick={e => { e.stopPropagation(); addToCart(tp); }}>
                     <i className="fa-solid fa-cart-shopping"></i>
                 </button>
             </div>

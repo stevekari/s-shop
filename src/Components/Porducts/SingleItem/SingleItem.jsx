@@ -1,11 +1,37 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useContext } from "react";
+import { useLocation, useNavigate, Link } from "react-router-dom";
 import "./SingleItems.css";
 import SmallCard from "../SmallCard/SmallCard";
+import { CartContext } from "../../../context/CartContext";
+import { useLanguage } from "../../../context/LanguageContext";
 
 export default function SingleItem() {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const { addToCart, cart } = useContext(CartContext);
+  const { t, translateProduct } = useLanguage();
+
+  const passedProduct = location.state?.product;
+
+  const defaultProduct = {
+    id: 1,
+    itemName: "Little Bird Corduroy Borg Trainer",
+    mes: "Pastel Corduroy Borg Lined Hi-Top Sneakers with traction rubber sole.",
+    newPrice: "19",
+    oldPrice: "40",
+    discount: "53",
+    category: "Footwear",
+    rating: 5,
+    reviews: 124,
+    imgPth: "https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=600&auto=format&fit=crop&q=60",
+  };
+
+  const rawProduct = passedProduct || defaultProduct;
+  const product = translateProduct(rawProduct);
+
   const [selectedImage, setSelectedImage] = useState(0);
   const [selectedColor, setSelectedColor] = useState("multi");
-  const [selectedSize, setSelectedSize] = useState("");
+  const [selectedSize, setSelectedSize] = useState("M");
   const [quantity, setQuantity] = useState(1);
   const [isFavorite, setIsFavorite] = useState(false);
   const [priceHistoryVisible, setPriceHistoryVisible] = useState(false);
@@ -13,19 +39,14 @@ export default function SingleItem() {
   const [addedToBag, setAddedToBag] = useState(false);
 
   const images = [
-    "https://plus.unsplash.com/premium_photo-1755164640557-fe767d03da8e?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-    "https://plus.unsplash.com/premium_photo-1755164640242-a756910295e7?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-    "https://plus.unsplash.com/premium_photo-1755164641094-3b00ad813362?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-    "https://plus.unsplash.com/premium_photo-1755164641426-97ce4dcd0985?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    product.imgPth || "https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=600&auto=format&fit=crop&q=60",
+    "https://plus.unsplash.com/premium_photo-1755164640557-fe767d03da8e?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0",
+    "https://plus.unsplash.com/premium_photo-1755164640242-a756910295e7?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0",
+    "https://plus.unsplash.com/premium_photo-1755164641094-3b00ad813362?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0",
   ];
 
   const colors = [
-    {
-      name: "Multi Pastel",
-      value: "multi",
-      light: "#0c4b98a0",
-      dark: "#4169E1",
-    },
+    { name: "Multi Pastel", value: "multi", light: "#0c4b98a0", dark: "#4169E1" },
     { name: "Navy Blue", value: "navy", light: "#1a237e", dark: "#0d47a1" },
     { name: "Coral Pink", value: "coral", light: "#FF6B6B", dark: "#FF4757" },
   ];
@@ -34,54 +55,57 @@ export default function SingleItem() {
   const priceHistory = [19, 21, 22, 24, 27];
 
   useEffect(() => {
-    // Load favorite status from localStorage
-    const savedFavorite = localStorage.getItem("favorite_item_1");
+    const savedFavorite = localStorage.getItem(`favorite_item_${product.id}`);
     if (savedFavorite) setIsFavorite(JSON.parse(savedFavorite));
-  }, []);
+  }, [product.id]);
 
   const toggleFavorite = () => {
     const newFavoriteStatus = !isFavorite;
     setIsFavorite(newFavoriteStatus);
-    localStorage.setItem("favorite_item_1", JSON.stringify(newFavoriteStatus));
+    localStorage.setItem(`favorite_item_${product.id}`, JSON.stringify(newFavoriteStatus));
 
-    // Animation feedback
     const heartIcon = document.querySelector(".favorite-heart");
     if (heartIcon) {
       heartIcon.style.transform = "scale(1.3)";
       setTimeout(() => {
         heartIcon.style.transform = "scale(1)";
-      }, 300);
+      }, 150);
     }
   };
 
   const handleAddToBag = () => {
-    if (!selectedSize) {
-      alert("Please select a size first!");
-      return;
+    const cartProduct = {
+      id: product.id,
+      itemName: product.itemName,
+      newPrice: product.newPrice,
+      oldPrice: product.oldPrice,
+      imgPth: images[selectedImage] || product.imgPth,
+      category: product.category,
+      size: selectedSize,
+      color: selectedColor,
+      qty: quantity,
+    };
+
+    for (let i = 0; i < quantity; i++) {
+      addToCart(cartProduct);
     }
 
     setAddedToBag(true);
 
-    // Add to cart logic here
-    const cartItem = {
-      id: 1,
-      name: "Little Bird by Jools Oliver Multi",
-      price: 19,
-      size: selectedSize,
-      color: selectedColor,
-      quantity: quantity,
-      image: images[selectedImage],
-    };
+    const cartIcon = document.querySelector(".Cart-Count, .cart-icon");
+    if (cartIcon) {
+      cartIcon.classList.add("animate-bounce");
+      setTimeout(() => cartIcon.classList.remove("animate-bounce"), 500);
+    }
 
-    // Save to localStorage or cart context
-    const cart = JSON.parse(localStorage.getItem("cart")) || [];
-    cart.push(cartItem);
-    localStorage.setItem("cart", JSON.stringify(cart));
-
-    // Reset after animation
     setTimeout(() => {
       setAddedToBag(false);
-    }, 2000);
+    }, 1500);
+  };
+
+  const handleBuyNow = () => {
+    handleAddToBag();
+    navigate("/checkout");
   };
 
   const handleQuantityChange = (increment) => {
@@ -97,10 +121,12 @@ export default function SingleItem() {
         <div className="main-image-container">
           <img
             src={images[selectedImage]}
-            alt={`Product view ${selectedImage + 1}`}
+            alt={product.itemName}
             className="main-image"
           />
-          {selectedImage === 0 && <div className="badge sale-badge">SALE</div>}
+          {product.discount && (
+            <div className="badge sale-badge">{t.save} {product.discount}%</div>
+          )}
           <div className="image-nav">
             <button
               className="nav-btn prev-btn"
@@ -152,12 +178,14 @@ export default function SingleItem() {
           <div className="now-items-name">
             <div className="p_list">
               <p>
-                Little Bird by Jools Oliver Multi{" "}
-                <span className="Now price-animation">Now €19 - €27</span>
+                {product.itemName}{" "}
+                <span className="Now price-animation">Now €{product.newPrice}</span>
               </p>
               <p>
-                Pastel Corduroy Borg Lined Hi-Top ...{" "}
-                <span className="Was">Was €40 - €57</span>
+                {product.mes}{" "}
+                {product.oldPrice && (
+                  <span className="Was">Was €{product.oldPrice}</span>
+                )}
               </p>
             </div>
             <div className="Fa-Icons">
@@ -168,11 +196,10 @@ export default function SingleItem() {
                     className="fa-solid fa-star"
                     style={{
                       color: star <= 4 ? "#FFD700" : "#E0E0E0",
-                      animationDelay: `${star * 0.1}s`,
                     }}
                   ></i>
                 ))}
-                <span className="rating-text">4.8 (124 reviews)</span>
+                <span className="rating-text">4.9 (124 reviews)</span>
               </div>
             </div>
           </div>
@@ -180,7 +207,7 @@ export default function SingleItem() {
 
         <div className="SingleItems_colors_but">
           <div className="Colors animate-slide-up">
-            <span>Colour: </span>
+            <span>{t.color}: </span>
             <h5>{colors.find((c) => c.value === selectedColor)?.name}</h5>
           </div>
 
@@ -211,10 +238,10 @@ export default function SingleItem() {
 
           <div className="Sizes">
             <div className="S-Size">
-              <p>Size:</p>
-              <a href="/" className="size-guide-link">
-                <i className="fa-solid fa-ruler"></i> Size Guide
-              </a>
+              <p>{t.selectSize || "Select Size:"}</p>
+              <span className="size-guide-tag">
+                <i className="fa-solid fa-ruler"></i> {t.standardFit || "Standard Fit"}
+              </span>
             </div>
 
             <div className="size-selector">
@@ -223,12 +250,12 @@ export default function SingleItem() {
                   key={size}
                   className={`size-option ${
                     selectedSize === size ? "selected" : ""
-                  } ${size === "L" ? "popular" : ""}`}
+                  } ${size === "M" ? "popular" : ""}`}
                   onClick={() => setSelectedSize(size)}
                 >
                   {size}
-                  {size === "L" && (
-                    <span className="popular-badge">Most Popular</span>
+                  {size === "M" && (
+                    <span className="popular-badge">Popular</span>
                   )}
                 </button>
               ))}
@@ -252,21 +279,30 @@ export default function SingleItem() {
               </button>
             </div>
 
-            <div className="Butt_Icons">
+            {/* Action Buttons for Cart & Checkout */}
+            <div className="SingleItem-Action-Buttons">
               <button
                 className={`add-to-bag-btn ${addedToBag ? "added" : ""}`}
                 onClick={handleAddToBag}
-                disabled={addedToBag}
               >
                 {addedToBag ? (
                   <>
-                    <i className="fa-solid fa-check"></i> Added to Bag!
+                    <i className="fa-solid fa-check"></i> {t.added || "Added to Cart!"}
                   </>
                 ) : (
                   <>
-                    <i className="fa-solid fa-shopping-bag"></i> ADD TO BAG
+                    <i className="fa-solid fa-bag-shopping"></i> {t.addToCart} • €{(parseFloat(product.newPrice || "0") * quantity).toFixed(2)}
                   </>
                 )}
+              </button>
+
+              <button
+                type="button"
+                className="buy-now-direct-btn"
+                onClick={handleBuyNow}
+                title="Proceed directly to Checkout"
+              >
+                <i className="fa-solid fa-bolt"></i> {t.buyNow || "Buy Now"}
               </button>
 
               <button
@@ -284,16 +320,26 @@ export default function SingleItem() {
               </button>
             </div>
 
+            {cart.length > 0 && (
+              <div className="cart-shortcut-notice">
+                <i className="fa-solid fa-bag-shopping"></i>
+                <span>You have <strong>{cart.length} item(s)</strong> in your bag.</span>
+                <Link to="/checkout" className="view-cart-link">
+                  {t.checkout} <i className="fa-solid fa-arrow-right"></i>
+                </Link>
+              </div>
+            )}
+
             <div className="shopping-benefits">
               <h4>
                 <i className="fa-solid fa-award"></i>
-                Why you'll love shopping with STEPHEN SHOP
+                {t.whyLoveShopping || "Why you'll love shopping with STEPHEN SHOP"}
               </h4>
               <ul>
-                <li>✓ Free shipping on orders over €50</li>
-                <li>✓ 30-day return policy</li>
-                <li>✓ Secure payment</li>
-                <li>✓ 24/7 customer support</li>
+                <li>✓ {t.freeShippingNotice}</li>
+                <li>✓ {t.returnPolicy || "30-day return policy"}</li>
+                <li>✓ {t.instantInvoice || "Instant official invoice & receipt"}</li>
+                <li>✓ {t.customerSupport || "24/7 customer support"}</li>
               </ul>
             </div>
           </div>
@@ -307,7 +353,7 @@ export default function SingleItem() {
               className="description-header"
               onClick={() => setDescriptionVisible(!descriptionVisible)}
             >
-              <h3>Description</h3>
+              <h3>{t.description || "Description"}</h3>
               <i
                 className={`fa-solid fa-chevron-${
                   descriptionVisible ? "up" : "down"
@@ -317,17 +363,8 @@ export default function SingleItem() {
             {descriptionVisible && (
               <div className="description-content">
                 <p>
-                  Step out in playful style with the Little Bird by Jools Oliver
-                  Corduroy Hi-Top Trainer. These sneakers feature a soft
-                  corduroy upper, comfortable borg lining, and a durable rubber
-                  sole. Perfect for casual outings and everyday wear.
+                  {product.mes || "Step out in style with high-end designer pieces. Premium materials and comfortable fit for everyday wear."}
                 </p>
-                <ul>
-                  <li>Premium corduroy material</li>
-                  <li>Borg lined for extra comfort</li>
-                  <li>Rubber sole for traction</li>
-                  <li>Available in multiple colors</li>
-                </ul>
               </div>
             )}
           </div>
@@ -341,7 +378,7 @@ export default function SingleItem() {
               className="price-history-header"
               onClick={() => setPriceHistoryVisible(!priceHistoryVisible)}
             >
-              <h3>Price History</h3>
+              <h3>{t.priceHistory || "Price History"}</h3>
               <i
                 className={`fa-solid fa-chevron-${
                   priceHistoryVisible ? "up" : "down"
@@ -360,8 +397,8 @@ export default function SingleItem() {
                   ))}
                 </div>
                 <div className="current-price-highlight">
-                  <strong>Current Price: €19</strong>
-                  <span className="savings">You save: €21 (53%)</span>
+                  <strong>Current Price: €{product.newPrice}</strong>
+                  <span className="savings">{t.save} {product.discount || 50}%</span>
                 </div>
               </div>
             )}
@@ -369,7 +406,7 @@ export default function SingleItem() {
         </div>
 
         <div className="recommended-section">
-          <h3>Frequently Bought Together</h3>
+          <h3>{t.trendingNow || "Frequently Bought Together"}</h3>
           <SmallCard />
         </div>
       </div>

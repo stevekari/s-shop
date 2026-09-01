@@ -14,13 +14,13 @@ export default function Girls() {
   const [currentSeason, setCurrentSeason] = useState("Spring 2024");
   const navigate = useNavigate();
 
-  const handleShopNow = () =>
-    navigate("/new-season", {
-      state: { season: currentSeason, theme: seasonThemes[currentSeason] }
-    });
+  const handleShopNow = () => {
+    navigate("/");
+  };
 
-  const handleProductClick = (p) =>
-    navigate(`/product/${p.id}`, { state: { product: p } });
+  const handleProductClick = (p) => {
+    navigate("/single", { state: { product: p } });
+  };
 
   return (
     <div className="girls-page">

@@ -1,19 +1,16 @@
-import React, { useState } from "react";
+import React from "react";
 import "./Footer.css";
 import { Link } from "react-router-dom";
+import { useLanguage } from "../../context/LanguageContext";
 
 export default function Footer() {
-  const [selectedLanguage, setSelectedLanguage] = useState("EN");
-
-  const handleLanguageChange = (lang) => {
-    setSelectedLanguage(lang);
-  };
+  const { currentLang, changeLanguage, t, languages } = useLanguage();
 
   return (
     <footer className="footer">
       {/* Social Networks Section */}
       <div className="footer-top">
-        <p className="footer-title">Our Social Networks</p>
+        <p className="footer-title">{t.ourSocialNetworks}</p>
         <div className="social-icons">
           <a
             href="https://facebook.com"
@@ -71,8 +68,8 @@ export default function Footer() {
         <Link to="/account" className="footer-item">
           <i className="fa-solid fa-user"></i>
           <div className="item-content">
-            <h5>My Account</h5>
-            <p>Sign in to your account</p>
+            <h5>{t.myAccount}</h5>
+            <p>{t.ordersAndReceipts}</p>
           </div>
         </Link>
 
@@ -81,70 +78,64 @@ export default function Footer() {
         <div className="footer-item language-selector">
           <i className="fa-solid fa-globe"></i>
           <div className="item-content">
-            <h5>Select Language</h5>
-            <p>{selectedLanguage}</p>
+            <h5>{t.switchLanguage}</h5>
+            <p>{languages.find(l => l.code === currentLang)?.label || currentLang}</p>
           </div>
         </div>
 
         <div className="language-links">
-          <button
-            className={`lang-btn ${selectedLanguage === "EN" ? "active" : ""}`}
-            onClick={() => handleLanguageChange("EN")}
-          >
-            EN
-          </button>
-          <button
-            className={`lang-btn ${selectedLanguage === "ES" ? "active" : ""}`}
-            onClick={() => handleLanguageChange("ES")}
-          >
-            ES
-          </button>
+          {languages.map((l) => (
+            <button
+              key={l.code}
+              className={`lang-btn ${currentLang === l.code ? "active" : ""}`}
+              onClick={() => changeLanguage(l.code)}
+              title={l.label}
+            >
+              <span>{l.flag}</span> {l.code}
+            </button>
+          ))}
         </div>
       </div>
 
       {/* Links Section */}
       <div className="footer-bottom">
         <div className="footer-column">
-          <h3 className="column-title">Help</h3>
+          <h3 className="column-title">{t.help}</h3>
           <div className="footer-links">
-            <Link to="/returns">Returns Information</Link>
-            <Link to="/delivery">Delivery Information</Link>
-            <Link to="/contact">Contact Us</Link>
-            <Link to="/recall">Product Recall</Link>
+            <Link to="/returns">{t.returnsInfo}</Link>
+            <Link to="/delivery">{t.deliveryDetails}</Link>
+            <Link to="/contact">{t.contactUs}</Link>
             <Link to="/faq">FAQ</Link>
           </div>
         </div>
 
         <div className="footer-column">
-          <h3 className="column-title">Privacy & Legal</h3>
+          <h3 className="column-title">{t.privacyLegal}</h3>
           <div className="footer-links">
-            <Link to="/privacy">Privacy and Cookie Policy</Link>
-            <Link to="/terms">Terms & Conditions</Link>
-            <Link to="/cookies">Manually Manage Cookies</Link>
+            <Link to="/privacy">Privacy Policy</Link>
+            <Link to="/terms">{t.termsConditions}</Link>
             <Link to="/accessibility">Accessibility</Link>
           </div>
         </div>
 
         <div className="footer-column">
-          <h3 className="column-title">Departments</h3>
+          <h3 className="column-title">{t.departments}</h3>
           <div className="footer-links">
-            <Link to="/">Sale</Link>
-            <Link to="/girls">Girls</Link>
-            <Link to="/boys">Boys</Link>
-            <Link to="/babys">Baby</Link>
-            <Link to="/women">Women</Link>
-            <Link to="/men">Men</Link>
-            <Link to="/home">Home</Link>
-            <Link to="/brands">Brands</Link>
+            <Link to="/">{t.sale}</Link>
+            <Link to="/girls">{t.girls}</Link>
+            <Link to="/boys">{t.boys}</Link>
+            <Link to="/baby">{t.baby}</Link>
+            <Link to="/women">{t.women}</Link>
+            <Link to="/men">{t.men}</Link>
+            <Link to="/brands">{t.brands}</Link>
           </div>
         </div>
 
         <div className="footer-column">
-          <h3 className="column-title">Other Services</h3>
+          <h3 className="column-title">Stephen Shop</h3>
           <div className="footer-links">
-            <Link to="/media">Media & Press</Link>
-            <Link to="/company">The Company</Link>
-            <Link to="/careers">Careers@Stephen</Link>
+            <Link to="/company">About Us</Link>
+            <Link to="/careers">Careers</Link>
             <Link to="/gift-cards">Gift Cards</Link>
           </div>
         </div>
@@ -152,12 +143,14 @@ export default function Footer() {
 
       {/* Copyright Section */}
       <div className="footer-copyright">
-        <p>&copy; 2025 Stephen Ltd. All rights reserved.</p>
+        <p>&copy; 2026 Stephen Shop Ltd. {t.allRightsReserved}</p>
         <div className="payment-methods">
           <i className="fa-brands fa-cc-visa"></i>
           <i className="fa-brands fa-cc-mastercard"></i>
           <i className="fa-brands fa-cc-paypal"></i>
           <i className="fa-brands fa-cc-amex"></i>
+          <i className="fa-brands fa-apple-pay"></i>
+          <i className="fa-brands fa-google-pay"></i>
         </div>
       </div>
     </footer>

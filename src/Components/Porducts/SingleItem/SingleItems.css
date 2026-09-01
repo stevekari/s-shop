@@ -6,6 +6,7 @@
     opacity: 0;
     transform: translateY(20px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -17,6 +18,7 @@
     opacity: 0;
     transform: translateX(-30px);
   }
+
   to {
     opacity: 1;
     transform: translateX(0);
@@ -28,6 +30,7 @@
     opacity: 0;
     transform: translateY(30px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -38,6 +41,7 @@
   from {
     transform: scale(0.95);
   }
+
   to {
     transform: scale(1);
   }
@@ -47,19 +51,23 @@
   0% {
     box-shadow: 0 0 0 0 rgba(52, 152, 219, 0.4);
   }
+
   70% {
     box-shadow: 0 0 0 10px rgba(52, 152, 219, 0);
   }
+
   100% {
     box-shadow: 0 0 0 0 rgba(52, 152, 219, 0);
   }
 }
 
 @keyframes bounce {
+
   0%,
   100% {
     transform: translateY(0);
   }
+
   50% {
     transform: translateY(-10px);
   }
@@ -70,10 +78,12 @@
     color: #ff4757;
     transform: scale(1);
   }
+
   50% {
     color: #ff3838;
     transform: scale(1.1);
   }
+
   100% {
     color: #ff4757;
     transform: scale(1);
@@ -467,65 +477,137 @@
 }
 
 /* Buttons */
+.SingleItem-Action-Buttons,
 .Butt_Icons {
   width: 100%;
   display: flex;
   align-items: center;
-  gap: 15px;
-  margin-bottom: 30px;
+  gap: 12px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
 }
 
 .add-to-bag-btn {
-  flex: 1;
-  padding: 18px;
-  background: linear-gradient(135deg, #2d3436, #000000);
+  flex: 1 1 200px;
+  padding: 16px 22px;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
   color: white;
-  font-size: 1.1rem;
-  font-weight: 700;
+  font-size: 1rem;
+  font-weight: 800;
   border-radius: 12px;
   text-transform: uppercase;
   cursor: pointer;
   border: none;
-  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: 10px;
   letter-spacing: 0.5px;
+  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.3);
 }
 
 .add-to-bag-btn:hover:not(.added) {
-  background: linear-gradient(135deg, #000000, #2d3436);
-  transform: translateY(-3px);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  background: linear-gradient(135deg, #1d4ed8, #1e40af);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.4);
 }
 
 .add-to-bag-btn.added {
-  background: linear-gradient(135deg, #27ae60, #2ecc71);
-  animation: pulse 1s;
+  background: linear-gradient(135deg, #16a34a, #15803d);
+  box-shadow: 0 4px 16px rgba(22, 163, 74, 0.35);
+}
+
+.buy-now-direct-btn {
+  padding: 16px 24px;
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 800;
+  border-radius: 12px;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.18s ease;
+  box-shadow: 0 4px 16px rgba(245, 158, 11, 0.3);
+}
+
+.buy-now-direct-btn:hover {
+  background: linear-gradient(135deg, #d97706, #b45309);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(245, 158, 11, 0.45);
+}
+
+.cart-shortcut-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 12px;
+  margin-bottom: 24px;
+  font-size: 0.88rem;
+  color: #1e40af;
+  flex-wrap: wrap;
+}
+
+.cart-shortcut-notice i {
+  color: #2563eb;
+  font-size: 1.1rem;
+}
+
+.view-cart-link {
+  color: #2563eb;
+  font-weight: 800;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: transform 0.2s ease;
+}
+
+.view-cart-link:hover {
+  text-decoration: underline;
+  transform: translateX(3px);
+}
+
+.size-guide-tag {
+  font-size: 0.8rem;
+  color: #64748b;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
 }
 
 .favorite-btn {
-  width: 60px;
-  height: 60px;
-  border: 2px solid #e0e0e0;
+  width: 54px;
+  height: 54px;
+  border: 2px solid #e2e8f0;
   background: white;
-  border-radius: 50%;
+  border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  flex-shrink: 0;
 }
 
 .favorite-btn:hover {
-  border-color: #ff4757;
-  transform: rotate(15deg);
+  border-color: #ef4444;
+  background: #fef2f2;
 }
 
 .favorite-btn.active {
-  background: #ff4757;
-  border-color: #ff4757;
+  background: #ef4444;
+  border-color: #ef4444;
 }
 
 .favorite-btn.active .favorite-heart {
@@ -533,8 +615,9 @@
 }
 
 .favorite-heart {
-  font-size: 1.5rem;
-  transition: all 0.3s ease;
+  font-size: 1.3rem;
+  color: #64748b;
+  transition: all 0.2s ease;
 }
 
 /* Shopping Benefits */
@@ -800,6 +883,7 @@
 
 /* Accessibility */
 @media (prefers-reduced-motion: reduce) {
+
   .SingleItem,
   .main-image-container,
   .Item-names,

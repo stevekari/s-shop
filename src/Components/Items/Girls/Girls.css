@@ -65,9 +65,17 @@
 }
 
 @keyframes float {
-  0% { transform: translateY(0) }
-  50% { transform: translateY(-10px) }
-  100% { transform: translateY(0) }
+  0% {
+    transform: translateY(0)
+  }
+
+  50% {
+    transform: translateY(-10px)
+  }
+
+  100% {
+    transform: translateY(0)
+  }
 }
 
 .Shop-Now {
@@ -241,4 +249,94 @@
 .trend-section-wrapper {
   margin-top: 40px;
   padding: 20px;
+}
+
+/* ============================
+   RESPONSIVE DESIGN FOR ALL DEVICES
+============================ */
+@media (max-width: 1024px) {
+  .Girls-Img {
+    height: 55vh;
+    min-height: 380px;
+  }
+
+  .shop-content h2 {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .Girls-Img {
+    height: 48vh;
+    min-height: 340px;
+  }
+
+  .Shop-Now {
+    bottom: 24px;
+    left: 20px;
+    right: 20px;
+  }
+
+  .shop-content h2 {
+    font-size: 1.65rem;
+  }
+
+  .shop-content p {
+    font-size: 0.88rem;
+  }
+
+  .floating-elements {
+    display: none;
+  }
+
+  .Next-Items {
+    padding: 15px 12px;
+    margin-top: 20px;
+  }
+
+  .Names-Img {
+    min-width: 150px;
+  }
+
+  .product-image-wrapper {
+    height: 160px;
+  }
+}
+
+@media (max-width: 480px) {
+  .Girls-Img {
+    height: 42vh;
+    min-height: 300px;
+  }
+
+  .season-tag {
+    top: 12px;
+    left: 12px;
+    padding: 5px 10px;
+    font-size: 0.78rem;
+  }
+
+  .Shop-Now {
+    bottom: 16px;
+    left: 14px;
+    right: 14px;
+  }
+
+  .shop-content h2 {
+    font-size: 1.4rem;
+  }
+
+  .shop-now-btn {
+    padding: 9px 16px;
+    font-size: 0.85rem;
+  }
+
+  .Names-Img {
+    min-width: 135px;
+    padding: 8px;
+  }
+
+  .product-image-wrapper {
+    height: 140px;
+  }
 }

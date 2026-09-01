@@ -28,7 +28,14 @@ export default function CartProvider({ children }) {
 
   const clearCart = () => setCart([]);
 
-  const getTotal = () => cart.reduce((s, i) => s + Number(i.newPrice) * i.qty, 0);
+  const getTotal = () =>
+    cart
+      .reduce((s, i) => {
+        const priceNum =
+          parseFloat(String(i.newPrice || "0").replace(/[^0-9.]/g, "")) || 0;
+        return s + priceNum * (i.qty || 1);
+      }, 0)
+      .toFixed(2);
 
   return (
     <CartContext.Provider value={{

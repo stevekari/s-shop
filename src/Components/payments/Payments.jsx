@@ -3,28 +3,54 @@ import { useContext, useState } from "react";
 
 import "./Payments.css";
 import { CartContext } from "../../context/CartContext";
+import { useAuth } from "../../context/AuthContext";
 
 export default function Payments() {
     const navigate = useNavigate();
-    const { clearCart } = useContext(CartContext);
+    const { cart, getTotal, clearCart } = useContext(CartContext);
+    const { createOrder, user } = useAuth();
 
     const [loading, setLoading] = useState(false);
     const [cardData, setCardData] = useState({
-        name: "",
+        name: user?.name || "",
         number: "",
         expiry: "",
         cvc: ""
     });
     const [isFlipped, setIsFlipped] = useState(false);
 
-    const handlePayment = () => {
+    const handlePayment = (e) => {
+        if (e) e.preventDefault();
         setLoading(true);
 
-        // Fake payment processing delay
+        const calculatedTotal = parseFloat(getTotal()) || 59.00;
+        const last4 = cardData.number.replace(/\s/g, '').slice(-4) || "3456";
+
+        // Generate official order receipt
+        const newOrder = createOrder({
+            items: cart.length > 0 ? cart : [
+                {
+                    id: 101,
+                    itemName: "Stephen Shop Fashion Collection Item",
+                    newPrice: calculatedTotal.toFixed(2),
+                    qty: 1,
+                    imgPth: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&auto=format&fit=crop&q=80"
+                }
+            ],
+            total: calculatedTotal,
+            subtotal: calculatedTotal,
+            shipping: 0,
+            discount: 0,
+            cardName: cardData.name || user?.name || "Stephen",
+            cardLast4: last4,
+            paymentMethod: `Credit Card (Visa ending in ${last4})`
+        });
+
+        // Payment processing delay
         setTimeout(() => {
             clearCart();
-            navigate("/success");
-        }, 2000);
+            navigate("/success", { state: { order: newOrder } });
+        }, 1800);
     };
 
     const handleInputChange = (field, value) => {
